@@ -1,0 +1,11 @@
+flowchart LR
+    Internet((Internet))
+    NAT[Ubuntu NAT adapter<br/>Setup / updates]
+    SIEM[Ubuntu VM<br/>Wazuh 5.0 All-in-One<br/>192.168.200.128]
+    ENDPOINT[Windows 10 Pro VM<br/>Wazuh Agent 001<br/>192.168.200.129]
+    VMNET2{{VMware VMnet2<br/>Isolated lab network}}
+    Internet --> NAT
+    NAT --> SIEM
+    SIEM --- VMNET2
+    ENDPOINT --- VMNET2
+    ENDPOINT -->|Security logs / Sysmon telemetry| SIEM
